@@ -61,9 +61,10 @@ The goal is not just to simulate an attack but to build the full operational loo
 Company         : Cryvion Networks (fictional)
 Project Title   : Design and Evaluation of an End-to-End Breach
                   Lifecycle Simulation in Containerized Environments
-Semester        : 6th Semester — Major Project
+Semester        : 6th Semester — Minor Project
 Frameworks      : MITRE ATT&CK Enterprise | Cyber Kill Chain | NIST CSF
 Cloud Platform  : Microsoft Azure (Student Subscription)
+Performed By    : Anuj Priyadarshi
 ```
 
 ---
@@ -75,16 +76,16 @@ Cloud Platform  : Microsoft Azure (Student Subscription)
 │                        Azure Subscription                           │
 │                    Resource Group: cryvion-breach-lab               │
 │                                                                     │
-│   ┌──────────────────────────────┐   ┌─────────────────────────┐   │
+│   ┌──────────────────────────────┐   ┌─────────────────────────┐    │
 │   │      cryvion-vnet (VNet)     │   │   Microsoft Sentinel     │   │
 │   │      10.0.0.0/16             │   │   + Log Analytics WS     │   │
 │   │                              │   │   + Defender Containers  │   │
-│   │  ┌─────────────────────┐     │   └─────────────────────────┘   │
+│   │  ┌─────────────────────┐     │   └─────────────────────────┘    │
 │   │  │  aks-subnet          │     │              ▲                  │
 │   │  │  10.0.1.0/24         │     │              │ Logs             │
 │   │  │                      │     │              │                  │
-│   │  │  ┌───────────────┐   │     │   ┌──────────────────────┐     │
-│   │  │  │  AKS Cluster  │───┼─────┼──►│  Azure Key Vault     │     │
+│   │  │  ┌───────────────┐   │     │   ┌──────────────────────┐      │
+│   │  │  │  AKS Cluster  │───┼─────┼──►│  Azure Key Vault     │      │
 │   │  │  │  (cryvion-aks)│   │     │   │  (Secrets Manager)   │     │
 │   │  │  │               │   │     │   └──────────────────────┘     │
 │   │  │  │  ┌─────────┐  │   │     │                                 │
