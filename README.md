@@ -77,33 +77,33 @@ Performed By    : Anuj Priyadarshi
 │                    Resource Group: cryvion-breach-lab               │
 │                                                                     │
 │   ┌──────────────────────────────┐   ┌─────────────────────────┐    │
-│   │      cryvion-vnet (VNet)     │   │   Microsoft Sentinel     │   │
-│   │      10.0.0.0/16             │   │   + Log Analytics WS     │   │
-│   │                              │   │   + Defender Containers  │   │
+│   │      cryvion-vnet (VNet)     │   │   Microsoft Sentinel    │    │
+│   │      10.0.0.0/16             │   │   + Log Analytics WS    │    │
+│   │                              │   │   + Defender Containers │    │
 │   │  ┌─────────────────────┐     │   └─────────────────────────┘    │
-│   │  │  aks-subnet          │     │              ▲                  │
-│   │  │  10.0.1.0/24         │     │              │ Logs             │
-│   │  │                      │     │              │                  │
-│   │  │  ┌───────────────┐   │     │   ┌──────────────────────┐      │
-│   │  │  │  AKS Cluster  │───┼─────┼──►│  Azure Key Vault     │      │
-│   │  │  │  (cryvion-aks)│   │     │   │  (Secrets Manager)   │     │
-│   │  │  │               │   │     │   └──────────────────────┘     │
-│   │  │  │  ┌─────────┐  │   │     │                                 │
-│   │  │  │  │  DVWA   │  │   │     │   ┌──────────────────────┐     │
-│   │  │  │  │  Pod    │  │   │     │   │  Azure Container     │     │
-│   │  │  │  │ (Target)│  │   │     │   │  Registry (ACR)      │     │
-│   │  │  │  └─────────┘  │   │     │   └──────────────────────┘     │
-│   │  │  └───────────────┘   │     │                                 │
-│   │  └─────────────────────┘     │                                 │
+│   │  │  aks-subnet         │     │              ▲                   │
+│   │  │  10.0.1.0/24        │     │              │ Logs              │
+│   │  │                     │     │              │                   │   
+│   │  │  ┌───────────────┐  │     │   ┌──────────────────────┐       │
+│   │  │  │  AKS Cluster  │──┼─────┼──►│  Azure Key Vault     │       │
+│   │  │  │  (cryvion-aks)│  │     │   │  (Secrets Manager)   │       │
+│   │  │  │               │  │     │   └──────────────────────┘       │
+│   │  │  │  ┌─────────┐  │  │     │                                  │
+│   │  │  │  │  DVWA   │  │  │     │   ┌──────────────────────┐       │
+│   │  │  │  │  Pod    │  │  │     │   │  Azure Container     │       │
+│   │  │  │  │ (Target)│  │  │     │   │  Registry (ACR)      │       │
+│   │  │  │  └─────────┘  │  │     │   └──────────────────────┘       │
+│   │  │  └───────────────┘  │     │                                  │
+│   │  └─────────────────────┘     │                                  │
 │   │                              │                                  │
 │   │  ┌─────────────────────┐     │                                  │
-│   │  │  attacker-subnet     │     │                                  │
-│   │  │  10.0.2.0/24         │     │                                  │
-│   │  │                      │     │                                  │
-│   │  │  ┌───────────────┐   │     │                                  │
-│   │  │  │  Attacker VM  │   │     │                                  │
-│   │  │  │  (Kali/Ubuntu)│   │     │                                  │
-│   │  │  └───────────────┘   │     │                                  │
+│   │  │  attacker-subnet    │     │                                  │
+│   │  │  10.0.2.0/24        │     │                                  │
+│   │  │                     │     │                                  │
+│   │  │  ┌───────────────┐  │     │                                  │
+│   │  │  │  Attacker VM  │  │     │                                  │
+│   │  │  │  (Kali/Ubuntu)│  │     │                                  │
+│   │  │  └───────────────┘  │     │                                  │
 │   │  └─────────────────────┘     │                                  │
 │   └──────────────────────────────┘                                  │
 └─────────────────────────────────────────────────────────────────────┘
@@ -230,8 +230,8 @@ cryvion-networks-breach-sim/
 ### 1. Clone & Configure
 
 ```bash
-git clone https://github.com/your-org/cryvion-networks-breach-sim.git
-cd cryvion-networks-breach-sim
+git clone https://github.com/itsmeanuj311/breach-lifecycle-simulation-in-containarized-enviroments.git
+cd breach-lifecycle-simulation-in-containarized-enviroments
 ```
 
 Set your Azure subscription:
@@ -249,8 +249,8 @@ az account show --query "{Name:name, ID:id, State:state}" --output table
 ```bash
 # Create the resource group that holds everything
 az group create \
-  --name cryvion-breach-lab \
-  --location eastus \
+  --name Cryvion-Networks \
+  --location centralindia \
   --tags project=cryvion-networks environment=lab
 
 # Provision the Virtual Network and subnets
@@ -261,8 +261,8 @@ bash infrastructure/aks-cluster.sh
 
 # Connect kubectl to the new cluster
 az aks get-credentials \
-  --resource-group cryvion-breach-lab \
-  --name cryvion-aks
+  --resource-group Cryvion-Networks \
+  --name Cryvion-aks
 
 # Verify nodes are ready
 kubectl get nodes
@@ -293,12 +293,12 @@ bash infrastructure/sentinel-setup.sh
 
 # Enable AKS diagnostic logging to Sentinel
 az aks enable-addons \
-  --resource-group cryvion-breach-lab \
-  --name cryvion-aks \
+  --resource-group Cryvion-Networks \
+  --name Cryvion-aks \
   --addons monitoring \
   --workspace-resource-id $(az monitor log-analytics workspace show \
-    --resource-group cryvion-breach-lab \
-    --workspace-name cryvion-sentinel-ws \
+    --resource-group Cryvion-Networks \
+    --workspace-name Cryvion-sentinel-ws \
     --query id -o tsv)
 
 # Enable Microsoft Defender for Containers
